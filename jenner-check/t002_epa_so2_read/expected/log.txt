@@ -1,0 +1,42 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2          libname hw7 ".";
+NOTE: Libref HW7 was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_751c861563274a5b924aa7a348441b33
+3
+4          data hw7.EPADataSO2(drop=_:);
+5            infile datalines dlm=',' firstobs=2 truncover;
+6            input    siteid aqscode poc
+7                  #2 _date $
+8          		#3 _aqs $
+9          		#4 _aqi $
+10         		#5 _count $
+11
+12           ;
+13           _date1=input(compress(_date,,'lu'),12.);
+14           date=_date1+21549; *adjusting the dates to be ready for conversion to sas dates. I properly format them when joining in a later step;
+15           aqs=input(compress(_aqs,,'lu'),12.);
+16           aqi=input(compress(_aqi,,'lu'),12.);
+17           count=input(compress(_count,,'lu'),12.);
+18         datalines;
+30         ;
+31         run;
+
+NOTE: The data set HW7.EPADATASO2 has 2 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+32
+33         proc print data=hw7.EPADataSO2;
+34           format date yymmdd10.;
+35         run;
+
+NOTE: There were 2 observations read from the data set HW7.EPADATASO2.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

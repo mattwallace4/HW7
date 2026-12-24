@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_epa_so2_read",
+  "source_file": "HW07WallaceM.sas",
+  "source_blob_sha": "74edc3d0d84ccf64298a644bb7651c1e332b0a70",
+  "source_commit": "07484470a02c7bae44f191145aa57f084fedcb07",
+  "notes": "SO2 read step (EPADataSO2) with #n line pointers; infile of 'EPA Data.csv' swapped for inline datalines of 2 sample records (firstobs=2 skips a header line); PROC PRINT added."
+}

@@ -1,0 +1,7 @@
+                                                   The Jenner System             16:18 Thursday, December 24, 2026     1
+
+                        Obs      siteid     aqscode    poc          date    aqs    aqi    count
+
+                         1     370010002     42401      1     2019-01-01    3.1     4       23
+                         2     370570002     42401      1     2019-01-02    5.0     7       24
+

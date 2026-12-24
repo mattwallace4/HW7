@@ -1,0 +1,33 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2          libname hw7 ".";
+NOTE: Libref HW7 was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_17894ce798ff4921bc2cd0cd5cd6a69c
+3
+4          data hw7.EPADataO3(drop=_:);
+5            infile datalines dlm=',' firstobs=2;
+6            input _date $ siteid poc aqs aqi count aqscode;
+7            _date1=compress(_date,,'p');
+8            date=input(_date1,mmddyy6.);
+9          datalines;
+17         ;
+18         run;
+
+NOTE: The data set HW7.EPADATAO3 has 6 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+19
+20         proc print data=hw7.EPADataO3;
+21           format date yymmdd10.;
+22         run;
+
+NOTE: There were 6 observations read from the data set HW7.EPADATAO3.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

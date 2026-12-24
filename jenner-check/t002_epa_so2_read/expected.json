@@ -1,0 +1,18 @@
+{
+  "_captured_at": "2026-12-24T16:18:34.421383Z",
+  "_captured_run_id": "r_751c861563274a5b924aa7a348441b33",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set HW7.EPADATASO2 has 2 observations and 7 variables.",
+    "NOTE: There were 2 observations read from the data set HW7.EPADATASO2."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}
